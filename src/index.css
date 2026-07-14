@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f4f5f7;
+  color: #1a1a1a;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  margin: 0;
+  flex: 1;
+}
+
+.app-header nav button {
+  margin-right: 8px;
+}
+
+.app-header nav button.active {
+  background: #1a1a1a;
+  color: white;
+}
+
+.lock-button {
+  margin-left: auto;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.error-text {
+  color: #c0392b;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.hint {
+  color: #888;
+  font-size: 13px;
+}
+
+/* Gate screen */
+.gate-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-card {
+  background: white;
+  padding: 32px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+}
+
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ingredient form/table */
+.ingredient-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.data-table td button {
+  margin-right: 6px;
+}
+
+/* Formulation toolbar */
+.formulation-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.formulation-name-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.formulation-selector {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Formulation layout */
+.formulation-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 260px;
+  gap: 16px;
+  align-items: start;
+}
+
+.bucket-panel .bucket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bucket-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+  cursor: grab;
+  font-size: 13px;
+  touch-action: none;
+}
+
+.bucket-item.dragging {
+  opacity: 0.5;
+}
+
+.bucket-item-price {
+  color: #888;
+}
+
+.board-panel .drop-zone {
+  min-height: 200px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drop-zone-over {
+  border-color: #1a1a1a;
+  background: #f0f0f0;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: 1fr 90px auto 70px auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.board-row input {
+  width: 100%;
+}
+
+.board-row-unit {
+  color: #888;
+  font-size: 13px;
+}
+
+.board-row-percent {
+  color: #555;
+  font-size: 13px;
+  text-align: right;
+}
+
+/* Summary panel */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.summary-row.warning {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.summary-row.highlight {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .formulation-layout {
+    grid-template-columns: 1fr;
+  }
+}
