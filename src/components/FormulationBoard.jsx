@@ -9,10 +9,11 @@ import {
   orderBy,
   query,
   serverTimestamp,
+  setDoc,
   updateDoc,
 } from 'firebase/firestore'
 import { db } from '../lib/firebase'
-import { summarizeFormulation } from '../lib/calculations'
+import { DEFAULT_OVERHEAD_PER_KG, summarizeFormulation } from '../lib/calculations'
 import { exportToExcel, exportToPDF } from '../lib/export'
 import IngredientBucket from './IngredientBucket'
 import FormulationDropZone from './FormulationDropZone'
@@ -26,6 +27,7 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
   const [current, setCurrent] = useState(emptyFormulation)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [overheadPerKg, setOverheadPerKg] = useState(DEFAULT_OVERHEAD_PER_KG)
 
   useEffect(() => {
     const q = query(collection(db, 'formulations'), orderBy('name'))
@@ -34,6 +36,21 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
     })
   }, [])
 
+  useEffect(() => {
+    return onSnapshot(doc(db, 'settings', 'overhead'), (snap) => {
+      if (snap.exists() && typeof snap.data().perKg === 'number') {
+        setOverheadPerKg(snap.data().perKg)
+      }
+    })
+  }, [])
+
+  async function handleOverheadChange(value) {
+    const perKg = Number(value)
+    if (Number.isNaN(perKg) || perKg < 0) return
+    setOverheadPerKg(perKg)
+    await setDoc(doc(db, 'settings', 'overhead'), { perKg }, { merge: true })
+  }
+
   const usedIds = useMemo(() => new Set(current.items.map((i) => i.ingredientId)), [current.items])
   const availableIngredients = useMemo(
     () => ingredients.filter((ing) => !usedIds.has(ing.id)),
@@ -41,8 +58,8 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
   )
 
   const summary = useMemo(
-    () => summarizeFormulation(current.items, ingredientsById),
-    [current.items, ingredientsById]
+    () => summarizeFormulation(current.items, ingredientsById, overheadPerKg),
+    [current.items, ingredientsById, overheadPerKg]
   )
 
   function handleDragEnd(event) {
@@ -145,11 +162,13 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
           onNew={handleNew}
           onDelete={handleDelete}
         />
-        <button type="button" onClick={handleSave} disabled={saving}>
+        <button type="button" className="btn-primary" onClick={handleSave} disabled={saving}>
           {saving ? 'Saving...' : current.id ? 'Save' : 'Save (new)'}
         </button>
+        <span className="toolbar-divider" />
         <button
           type="button"
+          className="btn-ghost"
           disabled={current.items.length === 0}
           onClick={() => exportToPDF(current, current.items, ingredientsById, summary)}
         >
@@ -157,6 +176,7 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
         </button>
         <button
           type="button"
+          className="btn-ghost"
           disabled={current.items.length === 0}
           onClick={() => exportToExcel(current, current.items, ingredientsById, summary)}
         >
@@ -176,7 +196,7 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
             onRemove={handleRemove}
           />
         </div>
-        <SummaryPanel summary={summary} />
+        <SummaryPanel summary={summary} onOverheadChange={handleOverheadChange} />
       </div>
     </DndContext>
   )

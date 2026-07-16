@@ -40,12 +40,18 @@ export function exportToPDF(formulation, items, ingredientsById, summary) {
   const finalY = docPdf.lastAutoTable.finalY + 10
   docPdf.setFontSize(11)
   docPdf.text(`Total weight: ${summary.totalKg.toFixed(1)} kg`, 14, finalY)
-  docPdf.text(`Total cost: ${summary.totalCost.toFixed(2)}`, 14, finalY + 7)
-  docPdf.text(`Cost per kg: ${summary.costPerKg.toFixed(2)}`, 14, finalY + 14)
+  docPdf.text(`Ingredient cost: ${summary.ingredientCost.toFixed(2)}`, 14, finalY + 7)
+  docPdf.text(
+    `Overhead cost (@ ${summary.overheadPerKg.toFixed(2)}/kg): ${summary.overheadCost.toFixed(2)}`,
+    14,
+    finalY + 14
+  )
+  docPdf.text(`Total cost: ${summary.totalCost.toFixed(2)}`, 14, finalY + 21)
+  docPdf.text(`Making cost per kg: ${summary.costPerKg.toFixed(2)}`, 14, finalY + 28)
   docPdf.text(
     `Protein: ${summary.protein.toFixed(2)}%   Fat: ${summary.fat.toFixed(2)}%   Fiber: ${summary.fiber.toFixed(2)}%`,
     14,
-    finalY + 21
+    finalY + 35
   )
 
   docPdf.save(`${formulation.name || 'formulation'}.pdf`)
@@ -59,8 +65,10 @@ export function exportToExcel(formulation, items, ingredientsById, summary) {
     ...rows.map((r) => [r.name, r.kg, r.percent, r.pricePerKg, r.cost]),
     [],
     ['Total weight (kg)', summary.totalKg],
+    ['Ingredient cost', summary.ingredientCost],
+    [`Overhead cost (@ ${summary.overheadPerKg.toFixed(2)}/kg)`, summary.overheadCost],
     ['Total cost', summary.totalCost],
-    ['Cost per kg', summary.costPerKg],
+    ['Making cost per kg', summary.costPerKg],
     ['Protein %', summary.protein],
     ['Fat %', summary.fat],
     ['Fiber %', summary.fiber],
