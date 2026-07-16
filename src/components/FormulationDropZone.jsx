@@ -16,6 +16,9 @@ export default function FormulationDropZone({ items, ingredientsById, onKgChange
             <span className="board-row-name">
               {ingredient ? ingredient.name : 'Missing ingredient'}
             </span>
+            <span className="board-row-price">
+              {ingredient ? Number(ingredient.pricePerKg).toFixed(2) : '--'} / kg
+            </span>
             <input
               type="number"
               min="0"
@@ -25,8 +28,20 @@ export default function FormulationDropZone({ items, ingredientsById, onKgChange
             />
             <span className="board-row-unit">kg</span>
             <span className="board-row-percent">{percentOfBatch(item.kg).toFixed(1)}%</span>
-            <button type="button" onClick={() => onRemove(item.ingredientId)}>
-              Remove
+            <button
+              type="button"
+              className="btn-ghost btn-icon"
+              title="Remove"
+              onClick={() => onRemove(item.ingredientId)}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6 6l12 12M18 6L6 18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
           </div>
         )
