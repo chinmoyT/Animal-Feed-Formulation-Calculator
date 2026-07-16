@@ -58,47 +58,67 @@ export default function IngredientManager({ ingredients }) {
   return (
     <div className="panel">
       <h2>Ingredients</h2>
+      <p className="panel-lead">Add every raw material once, then price and formulate against it.</p>
 
       <form className="ingredient-form" onSubmit={handleSubmit}>
-        <input
-          placeholder="Name"
-          value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })}
-        />
-        <input
-          type="number"
-          step="0.01"
-          placeholder="Price / kg"
-          value={form.pricePerKg}
-          onChange={(e) => setForm({ ...form, pricePerKg: e.target.value })}
-        />
-        <input
-          type="number"
-          step="0.01"
-          placeholder="Protein %"
-          value={form.protein}
-          onChange={(e) => setForm({ ...form, protein: e.target.value })}
-        />
-        <input
-          type="number"
-          step="0.01"
-          placeholder="Fat %"
-          value={form.fat}
-          onChange={(e) => setForm({ ...form, fat: e.target.value })}
-        />
-        <input
-          type="number"
-          step="0.01"
-          placeholder="Fiber %"
-          value={form.fiber}
-          onChange={(e) => setForm({ ...form, fiber: e.target.value })}
-        />
-        <button type="submit">{editingId ? 'Update' : 'Add'}</button>
-        {editingId && (
-          <button type="button" onClick={resetForm}>
-            Cancel
+        <div className="field">
+          <label>Name</label>
+          <input
+            placeholder="e.g. Maize"
+            value={form.name}
+            onChange={(e) => setForm({ ...form, name: e.target.value })}
+          />
+        </div>
+        <div className="field">
+          <label>Price / kg</label>
+          <input
+            type="number"
+            step="0.01"
+            placeholder="0.00"
+            value={form.pricePerKg}
+            onChange={(e) => setForm({ ...form, pricePerKg: e.target.value })}
+          />
+        </div>
+        <div className="field">
+          <label>Protein %</label>
+          <input
+            type="number"
+            step="0.01"
+            placeholder="0.00"
+            value={form.protein}
+            onChange={(e) => setForm({ ...form, protein: e.target.value })}
+          />
+        </div>
+        <div className="field">
+          <label>Fat %</label>
+          <input
+            type="number"
+            step="0.01"
+            placeholder="0.00"
+            value={form.fat}
+            onChange={(e) => setForm({ ...form, fat: e.target.value })}
+          />
+        </div>
+        <div className="field">
+          <label>Fiber %</label>
+          <input
+            type="number"
+            step="0.01"
+            placeholder="0.00"
+            value={form.fiber}
+            onChange={(e) => setForm({ ...form, fiber: e.target.value })}
+          />
+        </div>
+        <div className="form-actions">
+          <button type="submit" className="btn-primary">
+            {editingId ? 'Update' : 'Add'}
           </button>
-        )}
+          {editingId && (
+            <button type="button" className="btn-ghost" onClick={resetForm}>
+              Cancel
+            </button>
+          )}
+        </div>
       </form>
       {error && <div className="error-text">{error}</div>}
 
@@ -116,20 +136,28 @@ export default function IngredientManager({ ingredients }) {
         <tbody>
           {ingredients.map((ing) => (
             <tr key={ing.id}>
-              <td>{ing.name}</td>
-              <td>{Number(ing.pricePerKg).toFixed(2)}</td>
-              <td>{Number(ing.protein).toFixed(2)}</td>
-              <td>{Number(ing.fat).toFixed(2)}</td>
-              <td>{Number(ing.fiber).toFixed(2)}</td>
+              <td className="ingredient-name-cell">{ing.name}</td>
+              <td className="num-cell">{Number(ing.pricePerKg).toFixed(2)}</td>
+              <td className="num-cell">{Number(ing.protein).toFixed(2)}</td>
+              <td className="num-cell">{Number(ing.fat).toFixed(2)}</td>
+              <td className="num-cell">{Number(ing.fiber).toFixed(2)}</td>
               <td>
-                <button onClick={() => startEdit(ing)}>Edit</button>
-                <button onClick={() => handleDelete(ing.id)}>Delete</button>
+                <div className="row-actions">
+                  <button type="button" className="btn-ghost" onClick={() => startEdit(ing)}>
+                    Edit
+                  </button>
+                  <button type="button" className="btn-danger" onClick={() => handleDelete(ing.id)}>
+                    Delete
+                  </button>
+                </div>
               </td>
             </tr>
           ))}
           {ingredients.length === 0 && (
             <tr>
-              <td colSpan={6}>No ingredients yet. Add one above.</td>
+              <td className="empty-cell" colSpan={6}>
+                No ingredients yet. Add one above.
+              </td>
             </tr>
           )}
         </tbody>

@@ -18,8 +18,20 @@ function BucketItem({ ingredient }) {
       {...attributes}
       className={`bucket-item${isDragging ? ' dragging' : ''}`}
     >
-      <span className="bucket-item-name">{ingredient.name}</span>
-      <span className="bucket-item-price">{Number(ingredient.pricePerKg).toFixed(2)}/kg</span>
+      <span className="bucket-item-handle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="9" cy="6" r="1.6" />
+          <circle cx="15" cy="6" r="1.6" />
+          <circle cx="9" cy="12" r="1.6" />
+          <circle cx="15" cy="12" r="1.6" />
+          <circle cx="9" cy="18" r="1.6" />
+          <circle cx="15" cy="18" r="1.6" />
+        </svg>
+      </span>
+      <span className="bucket-item-body">
+        <span className="bucket-item-name">{ingredient.name}</span>
+        <span className="bucket-item-price">{Number(ingredient.pricePerKg).toFixed(2)} / kg</span>
+      </span>
     </div>
   )
 }
@@ -28,7 +40,9 @@ export default function IngredientBucket({ ingredients }) {
   return (
     <div className="panel bucket-panel">
       <h3>Ingredient Bucket</h3>
-      <p className="hint">Drag an ingredient onto the board</p>
+      <p className="hint" style={{ marginBottom: 12 }}>
+        Drag an ingredient onto the board
+      </p>
       <div className="bucket-list">
         {ingredients.map((ing) => (
           <BucketItem key={ing.id} ingredient={ing} />

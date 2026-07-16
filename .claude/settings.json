@@ -7,7 +7,9 @@
       "Bash(curl -s http://localhost:5173/src/App.jsx -o /dev/null -w \"App.jsx status: %{http_code}\\\\n\")",
       "Bash(curl -s http://localhost:5173/src/lib/firebase.js -o /dev/null -w \"firebase.js status: %{http_code}\\\\n\")",
       "Skill(run)",
-      "Skill(run:*)"
+      "Skill(run:*)",
+      "Bash(npm run *)",
+      "Bash(node check-overhead.mjs)"
     ]
   }
 }

@@ -9,11 +9,11 @@ export default function FormulationSelector({ formulations, currentId, onLoad, o
           </option>
         ))}
       </select>
-      <button type="button" onClick={onNew}>
+      <button type="button" className="btn-ghost" onClick={onNew}>
         New
       </button>
       {currentId && (
-        <button type="button" onClick={() => onDelete(currentId)}>
+        <button type="button" className="btn-danger" onClick={() => onDelete(currentId)}>
           Delete
         </button>
       )}
