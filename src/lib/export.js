@@ -39,7 +39,7 @@ export function exportToPDF(formulation, items, ingredientsById, summary) {
 
   const finalY = docPdf.lastAutoTable.finalY + 10
   docPdf.setFontSize(11)
-  docPdf.text(`Total weight: ${summary.totalKg.toFixed(1)} kg`, 14, finalY)
+  docPdf.text(`Total weight: ${summary.totalKg.toFixed(2)} kg`, 14, finalY)
   docPdf.text(`Ingredient cost: ${summary.ingredientCost.toFixed(2)}`, 14, finalY + 7)
   docPdf.text(
     `Overhead cost (@ ${summary.overheadPerKg.toFixed(2)}/kg): ${summary.overheadCost.toFixed(2)}`,

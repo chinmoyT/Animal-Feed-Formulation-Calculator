@@ -9,7 +9,6 @@ import {
   orderBy,
   query,
   serverTimestamp,
-  setDoc,
   updateDoc,
 } from 'firebase/firestore'
 import { db } from '../lib/firebase'
@@ -20,14 +19,13 @@ import FormulationDropZone from './FormulationDropZone'
 import SummaryPanel from './SummaryPanel'
 import FormulationSelector from './FormulationSelector'
 
-const emptyFormulation = { id: null, name: '', items: [] }
+const emptyFormulation = { id: null, name: '', items: [], overheadPerKg: DEFAULT_OVERHEAD_PER_KG }
 
 export default function FormulationBoard({ ingredients, ingredientsById }) {
   const [formulations, setFormulations] = useState([])
   const [current, setCurrent] = useState(emptyFormulation)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
-  const [overheadPerKg, setOverheadPerKg] = useState(DEFAULT_OVERHEAD_PER_KG)
 
   useEffect(() => {
     const q = query(collection(db, 'formulations'), orderBy('name'))
@@ -36,19 +34,10 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
     })
   }, [])
 
-  useEffect(() => {
-    return onSnapshot(doc(db, 'settings', 'overhead'), (snap) => {
-      if (snap.exists() && typeof snap.data().perKg === 'number') {
-        setOverheadPerKg(snap.data().perKg)
-      }
-    })
-  }, [])
-
-  async function handleOverheadChange(value) {
+  function handleOverheadChange(value) {
     const perKg = Number(value)
-    if (Number.isNaN(perKg) || perKg < 0) return
-    setOverheadPerKg(perKg)
-    await setDoc(doc(db, 'settings', 'overhead'), { perKg }, { merge: true })
+    if (value === '' || Number.isNaN(perKg) || perKg < 0) return
+    setCurrent((prev) => ({ ...prev, overheadPerKg: perKg }))
   }
 
   const usedIds = useMemo(() => new Set(current.items.map((i) => i.ingredientId)), [current.items])
@@ -58,8 +47,8 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
   )
 
   const summary = useMemo(
-    () => summarizeFormulation(current.items, ingredientsById, overheadPerKg),
-    [current.items, ingredientsById, overheadPerKg]
+    () => summarizeFormulation(current.items, ingredientsById, current.overheadPerKg),
+    [current.items, ingredientsById, current.overheadPerKg]
   )
 
   function handleDragEnd(event) {
@@ -99,7 +88,13 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
     }
     const found = formulations.find((f) => f.id === id)
     if (found) {
-      setCurrent({ id: found.id, name: found.name, items: found.items || [] })
+      setCurrent({
+        id: found.id,
+        name: found.name,
+        items: found.items || [],
+        overheadPerKg:
+          typeof found.overheadPerKg === 'number' ? found.overheadPerKg : DEFAULT_OVERHEAD_PER_KG,
+      })
       setError('')
     }
   }
@@ -117,17 +112,11 @@ export default function FormulationBoard({ ingredients, ingredientsById }) {
       setError('Give this formulation a name before saving')
       return
     }
-    if (!summary.isBalanced) {
-      setError(
-        `Total weight must be 1000 kg to save (currently ${summary.totalKg.toFixed(1)} kg)`
-      )
-      return
-    }
-
     setSaving(true)
     const payload = {
       name,
       items: current.items.map((i) => ({ ingredientId: i.ingredientId, kg: Number(i.kg) || 0 })),
+      overheadPerKg: current.overheadPerKg,
       updatedAt: serverTimestamp(),
     }
 

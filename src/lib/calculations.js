@@ -1,7 +1,7 @@
 export const BATCH_SIZE_KG = 1000
 export const BATCH_TOLERANCE_KG = 0.01
 
-export const DEFAULT_OVERHEAD_PER_KG = 2.1
+export const DEFAULT_OVERHEAD_PER_KG = 2.2
 
 export function summarizeFormulation(items, ingredientsById, overheadPerKg = 0) {
   let totalKg = 0

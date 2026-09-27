@@ -9,7 +9,11 @@
       "Skill(run)",
       "Skill(run:*)",
       "Bash(npm run *)",
-      "Bash(node check-overhead.mjs)"
+      "Bash(node check-overhead.mjs)",
+      "Bash(vercel --version)",
+      "Bash(vercel whoami *)",
+      "Bash(vercel env *)",
+      "Bash(vercel link *)"
     ]
   }
 }
